@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModelMedic Help</title>
+  <meta name="description" content="Help and usage guide for ModelMedic for Autodesk Revit." />
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --brand:#2563eb;
+      --brand-dark:#1d4ed8;
+      --ok:#0f766e;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Segoe UI, Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#0f172a,#1e3a8a);
+      color:#fff;
+      border-radius:20px;
+      padding:36px 32px;
+      margin:24px 0;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+    }
+
+    .hero h1{
+      margin:0 0 10px 0;
+      font-size:34px;
+      line-height:1.15;
+    }
+
+    .hero p{
+      margin:0;
+      max-width:760px;
+      color:rgba(255,255,255,.9);
+      font-size:16px;
+    }
+
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .pill{
+      display:inline-block;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 6px 20px rgba(15,23,42,.05);
+    }
+
+    .nav{
+      position:sticky;
+      top:20px;
+    }
+
+    .nav h3{
+      margin-top:0;
+      margin-bottom:12px;
+      font-size:16px;
+    }
+
+    .nav a{
+      display:block;
+      text-decoration:none;
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      margin-bottom:6px;
+      border:1px solid transparent;
+    }
+
+    .nav a:hover{
+      background:#f8fafc;
+      border-color:var(--line);
+      color:var(--brand-dark);
+    }
+
+    h2{
+      margin-top:0;
+      font-size:24px;
+    }
+
+    h3{
+      margin-top:24px;
+      font-size:18px;
+    }
+
+    p, li{
+      color:var(--text);
+      font-size:15px;
+    }
+
+    .muted{
+      color:var(--muted);
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .feature{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      background:#fcfdff;
+    }
+
+    .feature h4{
+      margin:0 0 8px 0;
+      font-size:16px;
+    }
+
+    .feature p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .steps{
+      counter-reset:step;
+      padding-left:0;
+      list-style:none;
+    }
+
+    .steps li{
+      counter-increment:step;
+      margin-bottom:14px;
+      padding-left:54px;
+      position:relative;
+    }
+
+    .steps li::before{
+      content:counter(step);
+      position:absolute;
+      left:0;
+      top:0;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:var(--brand);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+    }
+
+    .callout{
+      border-left:4px solid var(--brand);
+      background:#eff6ff;
+      padding:14px 16px;
+      border-radius:10px;
+      margin:16px 0;
+    }
+
+    .good{
+      border-left-color:var(--ok);
+      background:#ecfdf5;
+    }
+
+    code{
+      background:#f3f4f6;
+      padding:2px 6px;
+      border-radius:6px;
+      font-family:Consolas, monospace;
+      font-size:13px;
+    }
+
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      padding:24px 0 8px 0;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      background:var(--brand);
+      color:#fff;
+      padding:11px 16px;
+      border-radius:12px;
+      font-weight:600;
+      margin-top:12px;
+    }
+
+    .btn:hover{
+      background:var(--brand-dark);
+    }
+
+    @media (max-width: 900px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+      .nav{
+        position:static;
+      }
+      .hero h1{
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="hero">
+      <h1>ModelMedic Help</h1>
+      <p>
+        ModelMedic is a Revit productivity add-in focused on model checking, warning cleanup,
+        link review, grid alignment, join control, and practical model maintenance workflows.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Autodesk Revit Add-in</span>
+        <span class="pill">Model QA/QC</span>
+        <span class="pill">Cleanup & Coordination</span>
+        <span class="pill">ME Solutions</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="card nav">
+        <h3>Contents</h3>
+        <a href="#overview">Overview</a>
+        <a href="#tools">Included Tools</a>
+        <a href="#getting-started">Getting Started</a>
+        <a href="#how-to-use">How to Use</a>
+        <a href="#tips">Tips</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#support">Support</a>
+      </aside>
+
+      <main>
+        <section id="overview" class="card">
+          <h2>Overview</h2>
+          <p>
+            ModelMedic brings together a set of focused tools to help Revit users review,
+            clean, and manage models more efficiently.
+          </p>
+
+          <div class="callout">
+            Press <strong>F1</strong> while hovering over the ModelMedic ribbon button in Revit
+            to open this help page directly.
+          </div>
+
+          <p class="muted">
+            Tool availability may vary depending on your installed ModelMedic build and Revit version.
+          </p>
+        </section>
+
+        <section id="tools" class="card" style="margin-top:20px;">
+          <h2>Included Tools</h2>
+
+          <div class="feature-grid">
+            <div class="feature">
+              <h4>ModelCheck</h4>
+              <p>Run model validation and quality checks to identify common issues before delivery.</p>
+            </div>
+            <div class="feature">
+              <h4>Warnalyzer</h4>
+              <p>Review and understand Revit warnings more clearly to support cleanup decisions.</p>
+            </div>
+            <div class="feature">
+              <h4>ModelMop</h4>
+              <p>Clean and optimize models through targeted maintenance tasks.</p>
+            </div>
+            <div class="feature">
+              <h4>LinkTrace</h4>
+              <p>Inspect link relationship data, site information, and coordinate deltas.</p>
+            </div>
+            <div class="feature">
+              <h4>GridSync</h4>
+              <p>Compare and align grid conditions more consistently across model contexts.</p>
+            </div>
+            <div class="feature">
+              <h4>JoinMaster</h4>
+              <p>Manage join priorities and improve control over automatic join behavior.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="getting-started" class="card" style="margin-top:20px;">
+          <h2>Getting Started</h2>
+          <ol class="steps">
+            <li>Open Autodesk Revit and load your project.</li>
+            <li>Go to the <strong>ME Solutions</strong> ribbon panel.</li>
+            <li>Click <strong>ModelMedic</strong>.</li>
+            <li>Select the tool you want to run.</li>
+            <li>Review the results and apply actions carefully, especially for cleanup tools.</li>
+          </ol>
+
+          <div class="callout good">
+            Recommended: save or synchronize your project before running large cleanup operations.
+          </div>
+        </section>
+
+        <section id="how-to-use" class="card" style="margin-top:20px;">
+          <h2>How to Use</h2>
+
+          <h3>1. Review first</h3>
+          <p>
+            Start with checking and reviewing tools before making changes. This helps you understand
+            the model condition before cleanup.
+          </p>
+
+          <h3>2. Run focused actions</h3>
+          <p>
+            Use only the actions you need. Avoid running broad cleanup tasks without first understanding
+            their impact on the project.
+          </p>
+
+          <h3>3. Validate results</h3>
+          <p>
+            After changes, review warnings, joins, links, views, and key deliverables to confirm the
+            model still behaves as expected.
+          </p>
+        </section>
+
+        <section id="tips" class="card" style="margin-top:20px;">
+          <h2>Tips</h2>
+          <ul>
+            <li>Use detached or test files first when trying a new workflow.</li>
+            <li>Coordinate with your team before removing or changing shared project content.</li>
+            <li>Check model warnings before and after cleanup to measure improvement.</li>
+            <li>Be cautious with tools that affect many elements at once.</li>
+          </ul>
+        </section>
+
+        <section id="troubleshooting" class="card" style="margin-top:20px;">
+          <h2>Troubleshooting</h2>
+
+          <h3>The ribbon button opens but nothing happens</h3>
+          <p>
+            Confirm the add-in is correctly installed and that the Revit version matches the build you installed.
+          </p>
+
+          <h3>A tool is disabled or unavailable</h3>
+          <p>
+            Some tools depend on the active document state, selection, links, model content, or the specific Revit version.
+          </p>
+
+          <h3>Results are not what I expected</h3>
+          <p>
+            Test the same workflow on a small sample file first, then compare conditions such as joins,
+            warnings, worksets, coordinates, and active view context.
+          </p>
+        </section>
+
+        <section id="support" class="card" style="margin-top:20px;">
+          <h2>Support</h2>
+          <p>
+            For support, feedback, or feature requests, contact the publisher through the Autodesk App Store listing
+            or your official support channel.
+          </p>
+
+          <p>
+            Publisher: <strong>ME Solutions</strong><br />
+            Product: <strong>ModelMedic</strong>
+          </p>
+
+          <a class="btn" href="https://apps.autodesk.com/" target="_blank" rel="noopener noreferrer">Open Autodesk App Store</a>
+        </section>
+
+        <div class="footer">
+          ModelMedic Help Page • Published with GitHub Pages
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
